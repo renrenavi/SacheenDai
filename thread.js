@@ -1,5 +1,7 @@
-// Carries the hero's thread down the page as one line: through the steps, behind the care
-// cards, around the photo, across the work section, and into the last appointment button.
+// Carries the hero's thread down the page as one line: through the steps, down beside
+// the care cards and under them, around the photo, across the work section, and into the last
+// appointment button. It draws itself as the visitor scrolls, or is simply there for people who
+// ask their device for less motion.
 // The route is measured from the layout, so it keeps to margins and gaps and never crosses text.
 // Without this script the page still shows the hero tangle and the lines between the steps.
 {
@@ -55,21 +57,16 @@
     });
     pts.push([R, steps.at(-1).t + 15]);
 
-    // behind the care cards
-    const cards = all("#care li").map(box), photo = box(one(".photo"));
-    const cx = photo.l + photo.w / 2, cy = photo.t + photo.h / 2, r1 = photo.w / 2 + 8, r2 = photo.w / 2 + 18;
-    if (Math.abs(cards[0].t - cards.at(-1).t) < 5) {
-      const mid = cards[0].t + cards[0].h * .5;
-      pts.push([R, mid - 30]);
-      for (let i = cards.length - 1; i > 0; i--) pts.push([(cards[i].l + cards[i - 1].r) / 2, mid + (i % 2 ? -34 : 34)]);
-      pts.push([L, mid + 24]);
-    } else {
-      pts.push([R, cards[0].t - 20], [W * .64, cards[0].t - 20]);
-      cards.slice(1).forEach((c, i) => pts.push([W * (i % 2 ? .7 : .3), c.t - 10]));
+    // down beside the care cards, then under them to the photo
+    const care = one("#care"), space = pad(care), under = box(care).b - space * .4;
+    const photo = box(one(".photo")), cx = photo.l + photo.w / 2, cy = photo.t + photo.h / 2, r1 = photo.w / 2 + 8, r2 = photo.w / 2 + 18;
+    pts.push([R, under]);
+    if (L > 30) {
+      pts.push([W * .6, under]);
+      d += soft(pts) + curl(-1, Math.min(46, space * .6 - 16));
+      pts = [[W * .6 - 40, under]];
     }
-    const under = cards.at(-1).b + pad(one("#care")) * .5;
-    if (pts.at(-1)[0] !== L) pts.push([W * .4, under]);
-    pts.push([cx - r1, under + 30], [cx - r1, cy]);
+    pts.push([cx - r1, under + 6], [cx - r1, cy]);
     d += soft(pts);
 
     // once around the photo
@@ -78,7 +75,7 @@
     // under the introduction, then across the work section
     const text = box(one(".about > div:last-child")), beside = text.l > photo.r;
     const out = beside ? Math.max(cy + r2, text.b + 26) : cy + r2;
-    const list = box(one("#work ul")), gap = list.t - 20, book = one("#book"), bookTop = box(book).t;
+    const gap = (box(one("#work h2")).b + box(one("#work ul")).t) / 2, book = one("#book"), bookTop = box(book).t;
     pts = [[cx, cy + r2], [cx + r2 * .45, cy + r2], [cx + r2 * .9, out], [R, out], [R, gap], [W * .5, gap + 3], [L, gap]];
 
     // to the last button
@@ -100,10 +97,58 @@
     svg.setAttribute("height", H);
     line.setAttribute("d", d);
     line.setAttribute("stroke-width", 4.5 * scale);
+    measure();
   };
+
+  // Drawing on scroll: the tip follows a height on the screen, and the thread never pulls back.
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), STEP = 12;
+  let length = 0, depth = [], drawn = 0, last = 0, frame = 0, waiting = false;
+  const measure = () => {
+    const share = length ? drawn / length : 0;
+    length = line.getTotalLength();
+    drawn = share * length;
+    depth = []; // the lowest point reached after each STEP of thread
+    for (let s = 0, low = 0; s <= length; s += STEP) depth.push(low = Math.max(low, line.getPointAtLength(s).y));
+    show();
+    wake();
+  };
+  const show = () => {
+    line.style.strokeDasharray = still.matches || drawn >= length ? "none" : `${drawn} ${length + 9}`;
+    line.style.visibility = still.matches || drawn > 0 ? "" : "hidden"; // no stray dot before it starts
+  };
+  const goal = () => {
+    const page = document.documentElement, room = page.scrollHeight - innerHeight;
+    const through = room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 1;
+    const tip = innerHeight * (.7 + .3 * through) - main.getBoundingClientRect().top; // reaches the end at the foot of the page
+    const n = depth.findIndex(y => y > tip);
+    return n < 0 ? length : n * STEP;
+  };
+  const tick = now => {
+    frame = 0;
+    if (waiting && scrollY < 100) return;
+    const left = goal() - drawn;
+    if (left <= 0) return;
+    drawn = left < 1 ? drawn + left : drawn + left * (1 - Math.exp(-Math.min(50, now - last) / 320));
+    last = now;
+    show();
+    frame = requestAnimationFrame(tick);
+  };
+  const wake = () => {
+    if (frame || still.matches) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+  addEventListener("scroll", wake, { passive: true });
+  still.addEventListener("change", () => { show(); wake(); });
 
   // the hero drawing hands over where its loose end begins
   knotPath.setAttribute("d", knotPath.getAttribute("d").replace(/S900 470 1000 520$/, ""));
+  if (!still.matches && scrollY < 100) { // the tangle draws first, then the thread leaves it
+    const size = knotPath.getTotalLength();
+    waiting = true;
+    knotPath.animate({ strokeDasharray: [`0 ${size + 9}`, `${size} ${size + 9}`] }, { duration: 2400, easing: "ease-in-out" })
+      .finished.catch(() => {}).then(() => { waiting = false; wake(); });
+  }
   main.prepend(svg);
   main.classList.add("threaded");
   const watch = new ResizeObserver(draw);

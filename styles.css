@@ -77,7 +77,7 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .about li{padding-block:3px}
 
 .work{background:var(--ink);color:#fff}
-.work ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:36px 48px;margin-top:40px}
+.work ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:36px 48px;margin-top:84px}
 .work h3{margin-bottom:10px}
 
 .book{background:var(--blush)}
@@ -86,10 +86,15 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .book p{max-width:36em}
 .acts{display:grid;gap:10px;justify-items:start;max-width:270px}
 .acts [role=status]:empty{display:none}
+.acts address{display:grid;justify-items:start;margin-top:8px;font-style:normal}
+.acts address a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.acts .tel{font-size:22px;font-weight:700;text-decoration:none}
+.acts .tel:hover{text-decoration:underline}
 
 footer{background:var(--cream)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 72px;padding-block:44px}
 footer .urgent{flex:2 1 340px}
 footer .office{flex:1 1 240px}
 footer nav{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:0 26px}
+@media print{.thread path{stroke-dasharray:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
