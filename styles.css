@@ -53,7 +53,7 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .hero{background:var(--sage);overflow:hidden}
 .hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 .intro{flex:1 1 400px;display:grid;justify-items:start;gap:24px;padding-block:48px}
-.intro p{max-width:28em}
+.intro p{max-width:28em;text-wrap:balance}
 .knot{flex:1 1 480px;height:auto;overflow:visible}
 
 .how h2{margin-bottom:52px}
