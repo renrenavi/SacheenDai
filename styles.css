@@ -84,10 +84,11 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .book .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .book .wrap>div:first-child{flex:1 1 420px;display:grid;gap:14px}
 .book p{max-width:36em}
-.acts{display:grid;gap:10px;justify-items:start;max-width:270px}
+.acts{display:grid;gap:10px;justify-items:start;max-width:290px}
 .acts address{display:grid;justify-items:start;margin-top:8px;font-style:normal}
 .acts address a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .acts .reach{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.acts small{margin-bottom:14px;font-size:15px;line-height:1.45}
 .acts .tel{font-size:22px;font-weight:700;text-decoration:none}
 .acts .tel:hover{text-decoration:underline}
 
