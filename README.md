@@ -1,4 +1,4 @@
-# Candor Psychiatry PLLC (Dr. Sacheen Shrestha)
+# Candor Psychiatry PLLC (Sacheen Shrestha, MD)
 
 Draft website, not yet approved. Plain HTML and CSS with no build step.
 
