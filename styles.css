@@ -43,7 +43,7 @@ header nav{display:flex;gap:26px}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-size:16px}
-@media(max-width:920px){
+@media(max-width:1000px){
   header nav{display:none}
   header .wrap{gap:12px;padding-inline:18px}
   .logo img{height:50px}
@@ -78,6 +78,8 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 
 .work{background:var(--ink);color:#fff}
 .work h2+*{max-width:44em;margin-top:84px} /* room for the thread */
+
+.pricing .big{margin-top:24px}
 
 .book{background:var(--blush)}
 .book .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
