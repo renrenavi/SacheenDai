@@ -87,6 +87,7 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .acts{display:grid;gap:10px;justify-items:start;max-width:270px}
 .acts address{display:grid;justify-items:start;margin-top:8px;font-style:normal}
 .acts address a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.acts .reach{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
 .acts .tel{font-size:22px;font-weight:700;text-decoration:none}
 .acts .tel:hover{text-decoration:underline}
 
