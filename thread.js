@@ -75,7 +75,7 @@
     // under the introduction, then across the work section
     const text = box(one(".about > div:last-child")), beside = text.l > photo.r;
     const out = beside ? Math.max(cy + r2, text.b + 26) : cy + r2;
-    const gap = (box(one("#work h2")).b + box(one("#work ul")).t) / 2, book = one("#book"), bookTop = box(book).t;
+    const gap = (box(one("#work h2")).b + box(one("#work h2 + *")).t) / 2, book = one("#book"), bookTop = box(book).t;
     pts = [[cx, cy + r2], [cx + r2 * .45, cy + r2], [cx + r2 * .9, out], [R, out], [R, gap], [W * .5, gap + 3], [L, gap]];
 
     // to the last button
