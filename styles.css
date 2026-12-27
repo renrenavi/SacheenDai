@@ -79,7 +79,7 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .work{background:var(--ink);color:#fff}
 .work h2+*{max-width:44em;margin-top:84px} /* room for the thread */
 
-.pricing .big{margin-top:24px}
+.fees .big{margin-top:24px}
 
 .book{background:var(--blush)}
 .book .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
