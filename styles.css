@@ -93,6 +93,8 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 
 /* appointment.html */
 .appointment h1{font-size:clamp(34px,4.4vw,56px)}
+.tangle{display:none}
+@media(min-width:1100px){.appointment .book .wrap>div:first-child{flex:0 1 610px}.tangle{display:block;flex:none;width:210px;margin-bottom:-32px;overflow:visible}} /* its loose end runs into the form */
 .appointment .book{padding-block:clamp(36px,5vw,64px)}
 .book .wrap>address{display:grid;justify-items:start;font-style:normal}
 .book .wrap>address a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
