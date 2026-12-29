@@ -1,6 +1,6 @@
 // Carries the hero's thread down the page as one line: through the steps, down beside
-// the care cards and under them, around the photo, across the work section, and into the last
-// appointment button. It draws itself as the visitor scrolls, or is simply there for people who
+// the care cards and under them, around the photo, across the work section, and into the
+// booking form. It draws itself as the visitor scrolls, or is simply there for people who
 // ask their device for less motion.
 // The route is measured from the layout, so it keeps to margins and gaps and never crosses text.
 // Without this script the page still shows the hero tangle and the lines between the steps.
@@ -75,19 +75,12 @@
     // under the introduction, then across the work section
     const text = box(one(".about > div:last-child")), beside = text.l > photo.r;
     const out = beside ? Math.max(cy + r2, text.b + 26) : cy + r2;
-    const gap = (box(one("#work h2")).b + box(one("#work h2 + *")).t) / 2, book = one("#book"), bookTop = box(book).t;
+    const gap = (box(one("#work h2")).b + box(one("#work h2 + *")).t) / 2;
     pts = [[cx, cy + r2], [cx + r2 * .45, cy + r2], [cx + r2 * .9, out], [R, out], [R, gap], [W * .5, gap + 3], [L, gap]];
 
-    // to the last button
-    const btn = box(one("#book .btn")), words = box(one("#book .wrap > div:first-child"));
-    if (btn.l > words.r) {
-      const y = bookTop + pad(book) * .55, x = W * .5, h = Math.min(50, y - bookTop - 8), bx = btn.l + btn.w / 2;
-      d += soft([...pts, [L, y], [x, y]]);
-      d += curl(1, h) + soft([[x + 40, y], [bx, y], [bx, btn.t + 4]]);
-    } else {
-      const x = Math.min(btn.r + 34, R), y = btn.t + btn.h / 2;
-      d += soft([...pts, [L, btn.t - 16], [x, btn.t - 16], [x, y], [btn.r - 4, y]]);
-    }
+    // down the margin and into the side of the booking form
+    const form = box(one(".booking")), y = form.t + 60;
+    d += soft([...pts, [L, y], [form.l + 4, y]]);
 
     // dark thread everywhere, pale thread on the dark band
     const w = box(one("#work")), a = w.t / H, b = w.b / H, dark = "#2f464a", pale = "#bdc6c4";

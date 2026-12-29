@@ -85,11 +85,17 @@ header .btn{flex:none;min-height:46px;padding:6px 20px;border-radius:12px;font-s
 .book .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .book .wrap>div:first-child{flex:1 1 420px;display:grid;gap:14px}
 .book p{max-width:36em}
-.acts{display:grid;gap:10px;justify-items:start;max-width:270px}
-.acts address{display:grid;justify-items:start;margin-top:8px;font-style:normal}
-.acts address a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.acts .tel{font-size:22px;font-weight:700;text-decoration:none}
-.acts .tel:hover{text-decoration:underline}
+.book address{display:grid;justify-items:start;font-style:normal}
+.book address a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.book .tel{font-size:22px;font-weight:700;text-decoration:none}
+.book .tel:hover{text-decoration:underline}
+.booking{flex:1 1 100%;padding:clamp(14px,3vw,36px);border-radius:28px;background:#fff;overflow:clip}
+/* The form scrolls the page to the top of #intakeq at each step. The 100px offset stops the sticky header covering it. */
+#intakeq{width:100%;min-height:520px;margin-top:-100px;padding-top:100px;pointer-events:none}
+#intakeq iframe{display:block;pointer-events:auto}
+@media(max-width:600px){.booking{padding-inline:0}.booking .alt{padding-inline:20px}}
+.booking .alt{max-width:none;margin-top:16px;font-size:16px}
+.booking .alt a{display:inline-block;padding-block:8px;font-weight:600}
 
 footer{background:var(--cream)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 72px;padding-block:44px}

@@ -13,7 +13,7 @@
 <meta name="darkreader-lock">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- Raise the number when styles.css changes, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 <!-- The preview shown when someone shares the link. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Candor Psychiatry">
@@ -72,7 +72,7 @@
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo.svg" width="184" height="66" alt="Candor Psychiatry PLLC"></a>
   <nav aria-label="Main"><a href="#how">How it works</a><a href="#care">Care</a><a href="#about">About</a><a href="#work">Experience</a><a href="#fees">Fees</a></nav>
-  <a class="btn" href="https://intakeq.com/booking/1oclkn">Set up an Appointment</a>
+  <a class="btn" href="#book">Set up an Appointment</a>
 </div></header>
 
 <main>
@@ -90,7 +90,7 @@
 <section class="how band" id="how"><div class="wrap">
   <h2>From first click to first visit</h2>
   <ol>
-    <li><h3>Pick a time</h3><p>Open the patient portal and request a visit that suits you.</p></li>
+    <li><h3>Pick a time</h3><p>Choose a visit that suits you, right here on this page.</p></li>
     <li><h3>Tell us a little</h3><p>Fill in health history and consent forms online, before the day.</p></li>
     <li><h3>Meet Dr. Shrestha</h3><p>In person at the office or via televideo conference.</p></li>
   </ol>
@@ -130,9 +130,11 @@
 
 <section class="book band" id="book"><div class="wrap">
   <div><h2>Start with one appointment</h2>
-  <p>Booking and forms happen in the secure patient portal. Nothing private is collected on this website.</p></div>
-  <div class="acts"><a class="btn" href="https://intakeq.com/booking/1oclkn">Set up an Appointment</a>
-    <address><a class="tel" href="tel:+19809982692">(980) 998-2692</a><span>301 McCullough Drive, Ste 477<br>Charlotte, NC 28262</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=301+McCullough+Drive%2C+Charlotte%2C+NC+28262" target="_blank" rel="noopener">Get directions</a></address></div>
+  <p>Choose a time below. Booking and forms are handled by PracticeQ, our patient portal. This website doesn’t keep your details.</p></div>
+  <address><a class="tel" href="tel:+19809982692">(980) 998-2692</a><span>301 McCullough Drive, Ste 477<br>Charlotte, NC 28262</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=301+McCullough+Drive%2C+Charlotte%2C+NC+28262" target="_blank" rel="noopener">Get directions</a></address>
+  <!-- PracticeQ draws its booking form inside #intakeq (see booking.js). -->
+  <div class="booking"><div id="intakeq"></div>
+    <p class="alt">Form not showing? <a href="https://intakeq.com/booking/1oclkn">Open the booking page</a></p></div>
 </div></section>
 </main>
 
@@ -142,6 +144,7 @@
   <nav aria-label="Footer"><a href="#how">How it works</a><a href="#care">Care</a><a href="#about">About</a><a href="#work">Experience</a><a href="#fees">Fees</a></nav>
 </div></footer>
 
-<script src="thread.js?v=3"></script>
+<script src="thread.js?v=4"></script>
+<script src="booking.js?v=1"></script>
 </body>
 </html>
